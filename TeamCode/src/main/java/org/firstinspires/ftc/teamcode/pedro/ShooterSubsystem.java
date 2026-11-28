@@ -6,24 +6,28 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class ShooterSubsystem {
 
-    private DcMotor smallshoot;
+    private DcMotor smallshooter;
     private DcMotor bigshooter;
 
     public ShooterSubsystem(HardwareMap hardwareMap) {
-        smallshoot = hardwareMap.get(DcMotor.class, "smallshoot");
+        smallshooter = hardwareMap.get(DcMotor.class, "smallshooter");
         bigshooter = hardwareMap.get(DcMotor.class, "bigshooter");
     }
 
     public void Shoot() {
-        smallshoot.setPower(0.8);
+        smallshooter.setPower(1);
     }
 
     public void ShootBig() {
         bigshooter.setPower(-1);
     }
 
-    public void stop() {
-        smallshoot.setPower(0);
+    public void SmallShooterstop() {
+        smallshooter.setPower(0);
+        //bigshooter.setPower(0);
+    }
+    public void BigShooterstop() {
+        //smallshooter.setPower(0);
         bigshooter.setPower(0);
     }
 

@@ -15,8 +15,8 @@ public class IntakeSubsystem {
     }
 
     public void In() {
-        intake.setPower(-1);
-        intaketwo.setPower(-1);
+        intake.setPower(1);
+        intaketwo.setPower(1);
     }
 
     public void stop() {

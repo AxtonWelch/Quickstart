@@ -36,7 +36,7 @@ public class PedroTeleOp extends OpMode {
         DrivePowers powers = ManualDrive.fieldCentric(
                 -gamepad1.left_stick_y,
                 -gamepad1.left_stick_x,
-                -gamepad1.right_stick_x,
+                gamepad1.right_stick_x,
                 follower.pose().heading()
         );
 
@@ -48,13 +48,17 @@ public class PedroTeleOp extends OpMode {
 
         if (gamepad1.b) {
             Shooter.Shoot();
-        } else if (gamepad1.x){
-            Shooter.ShootBig();
         } else {
-            Shooter.stop();
+            Shooter.SmallShooterstop();
         }
 
-        ManualDrive.driveOrHold(follower, powers);
+        if (gamepad1.x){
+            Shooter.ShootBig();
+        } else {
+            Shooter.BigShooterstop();
+        }
+
+        follower.manual(powers);
         follower.update();
         Pose robotPose = follower.pose(); // returns a Pose object
 
