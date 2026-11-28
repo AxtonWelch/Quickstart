@@ -14,21 +14,18 @@ public class PedroTeleOp extends OpMode {
 
     private IntakeSubsystem intake;
 
-    private ShooterSubsystem Shooter;
-    //private IntakeSubsystem intaketwo;
+    //private ShooterSubsystem Shooter;
 
+    private ShooterTesting ShooterPID;
 
-    //private ShooterSubsystem smallshoot;
-    //private ShooterSubsystem bigshooter;
 
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
         intake = new IntakeSubsystem(hardwareMap);
-        Shooter = new ShooterSubsystem(hardwareMap);
-        //intaketwo = new IntakeSubsystem(hardwareMap);
-        //smallshoot = new ShooterSubsystem(hardwareMap);
-        //bigshooter = new ShooterSubsystem(hardwareMap);
+        //Shooter = new ShooterSubsystem(hardwareMap);
+
+        ShooterPID = new ShooterTesting(hardwareMap);
     }
 
     @Override
@@ -38,7 +35,12 @@ public class PedroTeleOp extends OpMode {
                 -gamepad1.left_stick_x,
                 gamepad1.right_stick_x,
                 follower.pose().heading()
+
         );
+
+        if (gamepad1.y) {
+            ShooterPID.setState(ShooterTesting.ShooterState.SHORTSHOT);
+        }
 
         if (gamepad1.a) {
             intake.In();
@@ -46,6 +48,7 @@ public class PedroTeleOp extends OpMode {
             intake.stop();
         }
 
+        /*
         if (gamepad1.b) {
             Shooter.Shoot();
         } else {
@@ -58,6 +61,8 @@ public class PedroTeleOp extends OpMode {
             Shooter.BigShooterstop();
         }
 
+         */
+
         follower.manual(powers);
         follower.update();
         Pose robotPose = follower.pose(); // returns a Pose object
@@ -65,6 +70,10 @@ public class PedroTeleOp extends OpMode {
         telemetry.addData("Robot X", robotPose.x());
         telemetry.addData("Robot Y", robotPose.y());
         telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
+        telemetry.addData("Small Shooter state", ShooterPID.getCurrentState());
+        //telemetry.addData("Target Velocity", ShooterPID.TargetVelocity());
+        telemetry.addData("ShooterRPM",   ShooterPID.getShooterVelocity());
+        telemetry.update();
         // Math.toDegrees() is a built-in java method
     }
 }
