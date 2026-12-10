@@ -40,28 +40,45 @@ public class PedroTeleOp extends OpMode {
 
         if (gamepad1.y) {
             ShooterPID.setState(ShooterTesting.ShooterState.SHORTSHOT);
+            ShooterPID.periodic();
+        } else {
+            ShooterPID.setState(ShooterTesting.ShooterState.IDLE);
+            ShooterPID.periodic();
+        }
+
+        if (gamepad1.b) {
+            ShooterPID.setBIGState(ShooterTesting.ShooterState.LONGSHOT);
+            ShooterPID.BIGperiodic();
+        } else {
+            ShooterPID.setBIGState(ShooterTesting.ShooterState.IDLE);
+            ShooterPID.BIGperiodic();
+        }
+
+        if (gamepad1.x) {
+            ShooterPID.setReverseState(ShooterTesting.ShooterState.SHORTSHOT);
+            ShooterPID.periodic();
+        } else {
+            ShooterPID.setReverseState(ShooterTesting.ShooterState.IDLE);
+            ShooterPID.periodic();
         }
 
         if (gamepad1.a) {
+            ShooterPID.setReverseBIGState(ShooterTesting.ShooterState.LONGSHOT);
+            ShooterPID.BIGperiodic();
+        } else {
+            ShooterPID.setReverseBIGState(ShooterTesting.ShooterState.IDLE);
+            ShooterPID.BIGperiodic();
+        }
+
+        if (gamepad1.left_bumper) {
             intake.In();
+        } else if (gamepad1.right_bumper){
+            intake.Shoot();
         } else {
             intake.stop();
         }
 
-        /*
-        if (gamepad1.b) {
-            Shooter.Shoot();
-        } else {
-            Shooter.SmallShooterstop();
-        }
 
-        if (gamepad1.x){
-            Shooter.ShootBig();
-        } else {
-            Shooter.BigShooterstop();
-        }
-
-         */
 
         follower.manual(powers);
         follower.update();
@@ -71,6 +88,8 @@ public class PedroTeleOp extends OpMode {
         telemetry.addData("Robot Y", robotPose.y());
         telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
         telemetry.addData("Small Shooter state", ShooterPID.getCurrentState());
+        //telemetry.addData("Small Shooter state", ShooterPID.getShooterVelocity());
+        //telemetry.addData("Small Shooter state", ShooterTesting.BigShooterState.());
         //telemetry.addData("Target Velocity", ShooterPID.TargetVelocity());
         telemetry.addData("ShooterRPM",   ShooterPID.getShooterVelocity());
         telemetry.update();

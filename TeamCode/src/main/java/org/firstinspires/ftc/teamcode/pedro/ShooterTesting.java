@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.pedro;
 
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -19,11 +20,18 @@ public class ShooterTesting extends SubsystemBase {
     }
 
     private ShooterState currentState = ShooterState.IDLE;
+    private ShooterState BIGCurrentState = ShooterState.IDLE;
 
+    //smallshooter PIDF values
     private final PIDFController pidf =
-            new PIDFController(1, 0.0000, 0.0000, 0);
+            new PIDFController(0.00001, 0.0000, 0.1, 0.001);
 
-    private double targetVelocity = 0;
+    //bigshooter PIDF values
+    private final PIDFController BIGpidf =
+            new PIDFController(0.8, 0.0000, 0.2, 0.1);
+
+    private double smalltargetVelocity = 0;
+    private double BIGtargetVelocity = 0;
 
     public ShooterTesting(HardwareMap hMap) {
 
@@ -36,6 +44,8 @@ public class ShooterTesting extends SubsystemBase {
         bigshooter.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
 
         pidf.setTolerance(50); // velocity tolerance
+        BIGpidf.setTolerance(50); // velocity tolerance
+
     }
 
     public void setState(ShooterState newState) {
@@ -47,19 +57,91 @@ public class ShooterTesting extends SubsystemBase {
 
         switch (newState) {
             case IDLE:
-                targetVelocity = 0;
+                smalltargetVelocity = 0;
                 break;
 
             case SHORTSHOT:
-                targetVelocity = 1400;
+                smalltargetVelocity = 1800;
                 break;
 
             case LONGSHOT:
-                targetVelocity = 1850;
+                smalltargetVelocity = 1850;
                 break;
         }
 
-        pidf.setSetPoint(targetVelocity);
+        pidf.setSetPoint(smalltargetVelocity);
+    }
+
+    public void setReverseState(ShooterState newState) {
+        if (newState != currentState) {
+            pidf.reset();
+        }
+
+        currentState = newState;
+
+        switch (newState) {
+            case IDLE:
+                smalltargetVelocity = 0;
+                break;
+
+            case SHORTSHOT:
+                smalltargetVelocity = -1800;
+                break;
+
+            case LONGSHOT:
+                smalltargetVelocity = -1550;
+                break;
+        }
+
+        pidf.setSetPoint(smalltargetVelocity);
+    }
+
+    public void setBIGState(ShooterState BignewState) {
+        if (BignewState != BIGCurrentState) {
+            BIGpidf.reset();
+        }
+
+        BIGCurrentState = BignewState;
+
+        switch (BignewState) {
+            case IDLE:
+                BIGtargetVelocity = 0;
+                break;
+
+            case SHORTSHOT:
+                BIGtargetVelocity = 6000;
+                break;
+
+            case LONGSHOT:
+                BIGtargetVelocity = 1875;
+                break;
+        }
+
+        BIGpidf.setSetPoint(BIGtargetVelocity);
+    }
+
+    public void setReverseBIGState(ShooterState BignewState) {
+        if (BignewState != BIGCurrentState) {
+            BIGpidf.reset();
+        }
+
+        BIGCurrentState = BignewState;
+
+        switch (BignewState) {
+            case IDLE:
+                BIGtargetVelocity = 0;
+                break;
+
+            case SHORTSHOT:
+                BIGtargetVelocity = -6000;
+                break;
+
+            case LONGSHOT:
+                BIGtargetVelocity = -1875;
+                break;
+        }
+
+        BIGpidf.setSetPoint(BIGtargetVelocity);
     }
 
     public ShooterState getCurrentState() {
@@ -70,6 +152,7 @@ public class ShooterTesting extends SubsystemBase {
         return smallshooter.getVelocity();
     }
 
+
     public boolean atSpeed() {
         return pidf.atSetPoint();
     }
@@ -78,24 +161,50 @@ public class ShooterTesting extends SubsystemBase {
     public void periodic() {
 
         double velocity = smallshooter.getVelocity();
+        //double BIGvelocity = bigshooter.getVelocity();
         double power = pidf.calculate(velocity);
+        //double BIGpower = BIGpidf.calculate(BIGvelocity);
 
         power = Math.max(-1.0, Math.min(1.0, power));
+        //BIGpower = Math.max(-1.0, Math.min(1.0, BIGpower));
 
         switch (currentState) {
             case IDLE:
                 smallshooter.setPower(0);
+                //bigshooter.setPower(0);
+                break;
+
+            case SHORTSHOT:
+                smallshooter.setPower(-power);
+                //bigshooter.setPower(-BIGpower);
+                break;
+
+            case LONGSHOT:
+                smallshooter.setPower(-power);
+                //bigshooter.setPower(-BIGpower);
+                break;
+        }
+    }
+
+    //@Override
+    public void BIGperiodic() {
+
+        double BIGvelocity = bigshooter.getVelocity();
+        double BIGpower = BIGpidf.calculate(BIGvelocity);
+
+        BIGpower = Math.max(-1.0, Math.min(1.0, BIGpower));
+
+        switch (BIGCurrentState) {
+            case IDLE:
                 bigshooter.setPower(0);
                 break;
 
             case SHORTSHOT:
-                smallshooter.setPower(power);
-                bigshooter.setPower(power);
+                bigshooter.setPower(-BIGpower);
                 break;
 
             case LONGSHOT:
-                smallshooter.setPower(power);
-                bigshooter.setPower(power);
+                bigshooter.setPower(-BIGpower);
                 break;
         }
     }
