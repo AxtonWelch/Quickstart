@@ -55,10 +55,10 @@ public class PedroTeleOp extends OpMode {
         }
 
         if (gamepad1.x) {
-            ShooterPID.setReverseState(ShooterTesting.ShooterState.SHORTSHOT);
+            ShooterPID.setState(ShooterTesting.ShooterState.REVERSESHORTSHOT);
             ShooterPID.periodic();
         } else {
-            ShooterPID.setReverseState(ShooterTesting.ShooterState.IDLE);
+            ShooterPID.setState(ShooterTesting.ShooterState.IDLE);
             ShooterPID.periodic();
         }
 
