@@ -2,197 +2,207 @@ package org.firstinspires.ftc.teamcode.pedro;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.controller.PIDFController;
 
-public class ShooterTesting extends SubsystemBase {
 
-    private final DcMotorEx smallshooter;
-    private final DcMotorEx bigshooter;
 
-    public enum ShooterState {
-        IDLE,
-        SHORTSHOT,
-        LONGSHOT,
-        REVERSESHORTSHOT,
-        REVERSELONGSHOT
+public class ShooterTesting extends SubsystemBase{
+
+    private final DcMotorEx pollenShooter;// This is the motor that is being declared, in this instance it is being called a DCMotorEx
+    private final DcMotorEx NectarShooter;
+    private final PIDFController PollenShooterPIDF = new PIDFController(0.0085,0,0,0);  // this is the PID specifically for the Pollen shooter. Those values are not real and need to be dubbed in for real values.
+    private final PIDFController NectarshooterPIDF = new PIDFController(0.0085,0,0,0);  // this is the PID specifically for the Pollen shooter. Those values are not real and need to be dubbed in for real values.
+
+
+    public enum pollenShooterStates{     // all of the Enums are used as states for the motor to in.
+        // shorter shot
+        WALLSHOT, // a shot from the wall
+        WALLSHOTREVERSE,
+        IDLE          // an idle state for when the robot is not moving
     }
 
-
-    private ShooterState currentState = ShooterState.IDLE;
-    private ShooterState BIGCurrentState = ShooterState.IDLE;
-
-    //smallshooter PIDF values
-    private final PIDFController pidf =
-            new PIDFController(0.001, 0.0000, 0.1, 0.001);
-
-    //bigshooter PIDF values
-    private final PIDFController BIGpidf =
-            new PIDFController(0.8, 0.0000, 0.2, 0.1);
-
-    private double smalltargetVelocity = 0;
-    private double BIGtargetVelocity = 0;
-
-    public ShooterTesting(HardwareMap hMap) {
-    }
-        bigshooter = hMap.get(DcMotorEx.class,"bigshooter");
-        pollenshooter = hMap.get(DcMotorEx.class, "bigshooter");
-        bigshooter.setDirection(DcMotorSimple.Direction.REVERSE);
-
-        smallshooter.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        bigshooter.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-
-        pidf.setTolerance(50); // velocity tolerance
-        BIGpidf.setTolerance(50); // velocity tolerance
-
+    public enum NectarShooterStates{
+        //ShortShot,
+        WallShot,
+        //ShortShotReverse,
+        WallShotReverse,
+        Idle
     }
 
-    public void setState(ShooterState newState) {
-        if (newState != currentState) {
-            pidf.reset();
+    private pollenShooterStates currentState = pollenShooterStates.IDLE;   // this declares the motor to default to IDLE
+
+    private NectarShooterStates currentNectarState = NectarShooterStates.Idle;
+    private double pollenShooterTargetVelocity = 0;    // this declares what "IDLE" is as it reads the code
+
+    private double NectarShooterTargetVelocity = 0;
+
+    public ShooterTesting(HardwareMap hmap){    // hardware map
+
+        pollenShooter = hmap.get(DcMotorEx.class,"pollenShooter");    // Name
+        NectarShooter = hmap.get(DcMotorEx.class, "NectarShooter");
+
+        pollenShooter.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);      // Must use the encoder to keep track of the robots velocity
+        NectarShooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        PollenShooterPIDF.setTolerance(50); // this is the tolerance in RPM
+        NectarshooterPIDF.setTolerance(50);
+    }
+
+    public void setState(pollenShooterStates newState){          // this function is used to declare the different specified shot velocities needed
+        if (newState != currentState){
+            PollenShooterPIDF.reset();
         }
 
         currentState = newState;
 
         switch (newState) {
             case IDLE:
-                smalltargetVelocity = 0;
+                pollenShooterTargetVelocity = 0;        // all of these values are meaningless and have never been tested. Ensure that these are replaced with numbers that mean something
                 break;
 
-            case SHORTSHOT:
-                smalltargetVelocity = 1000;
+            /*case SHORTSHOT:
+                pollenShooterTargetVelocity = 1;
                 break;
 
-            case LONGSHOT:
-                smalltargetVelocity = 1850;
+             */
+
+            case WALLSHOT:
+                pollenShooterTargetVelocity = 1720;
                 break;
 
-            case REVERSESHORTSHOT:
-                smalltargetVelocity = -1000;
+            /*case SHORTSHOTREVERSE:
+                pollenShooterTargetVelocity = -1;
                 break;
 
-            case REVERSELONGSHOT:
-                smalltargetVelocity = -1850;
+             */
+
+            case WALLSHOTREVERSE:
+                pollenShooterTargetVelocity = -1720;
                 break;
+
         }
 
-        pidf.setSetPoint(smalltargetVelocity);
+        PollenShooterPIDF.setSetPoint(pollenShooterTargetVelocity);
     }
 
-    /*public void setReverseState(ShooterREVERSEState newREVERSEState) {
-        if (newREVERSEState != currentReverseState) {
-            pidf.reset();
+    public void setNectarState(NectarShooterStates newNectarState){          // this function is used to declare the different specified shot velocities needed
+        if (newNectarState != currentNectarState){
+            NectarshooterPIDF.reset();
         }
 
-        currentReverseState = newREVERSEState;
+        currentNectarState = newNectarState;
 
-        switch (newREVERSEState) {
-            case REVERSEIDLE:
-                smalltargetVelocity = 0;
+        switch (newNectarState) {
+            case Idle:
+                NectarShooterTargetVelocity = 0;        // all of these values are meaningless and have never been tested. Ensure that these are replaced with numbers that mean something
                 break;
 
-            case REVERSESHORTSHOT:
-                smalltargetVelocity = -900;
+            /*case ShortShot:
+                pollenShooterTargetVelocity = 1;
                 break;
 
-            case REVERSELONGSHOT:
-                smalltargetVelocity = -1550;
+             */
+
+            case WallShot:
+                NectarShooterTargetVelocity = 1500;
                 break;
+
+            /*case ShortShotReverse:
+                pollenShooterTargetVelocity = -1;
+                break;
+
+             */
+
+            case WallShotReverse:
+                NectarShooterTargetVelocity = -1500;
+                break;
+
         }
 
-        pidf.setSetPoint(smalltargetVelocity);
+        NectarshooterPIDF.setSetPoint(NectarShooterTargetVelocity);
     }
 
 
-    public void setBIGState(ShooterState BignewState) {
-        if (BignewState != BIGCurrentState) {
-            BIGpidf.reset();
-        }
 
-        BIGCurrentState = BignewState;
-
-        switch (BignewState) {
-            case IDLE:
-                BIGtargetVelocity = 0;
-                break;
-
-            case SHORTSHOT:
-                BIGtargetVelocity = 6000;
-                break;
-
-            case LONGSHOT:
-                BIGtargetVelocity = 1875;
-                break;
-        }
-
-        BIGpidf.setSetPoint(BIGtargetVelocity);
-    }*/
-
-    public void setReverseBIGState(ShooterState BignewState) {
-        if (BignewState != BIGCurrentState) {
-            BIGpidf.reset();
-        }
-
-        BIGCurrentState = BignewState;
-
-        switch (BignewState) {
-            case IDLE:
-                BIGtargetVelocity = 0;
-                break;
-
-            case SHORTSHOT:
-                BIGtargetVelocity = -6000;
-                break;
-
-            case LONGSHOT:
-                BIGtargetVelocity = -1875;
-                break;
-        }
-
-        BIGpidf.setSetPoint(BIGtargetVelocity);
-    }
-
-    public ShooterState getCurrentState() {
+    public pollenShooterStates getCurrentState() {      // function that returns the current state
         return currentState;
     }
 
-    public double getShooterVelocity() {
-        return smallshooter.getVelocity();
+    public double getPollenVelocity() {
+        return pollenShooter.getVelocity();
     }
 
-
-    public boolean atSpeed() {
-        return pidf.atSetPoint();
+    public double getNectarVelocity() {
+        return NectarShooter.getVelocity();
     }
 
-    @Override
-    public void periodic() {
+    public double getPollenTargetVelocity() {
+        return pollenShooterTargetVelocity;
+    }
 
-        double velocity = smallshooter.getVelocity();
-        //double BIGvelocity = bigshooter.getVelocity();
-        double power = pidf.calculate(velocity);
-        //double BIGpower = BIGpidf.calculate(BIGvelocity);
+    public double getNectarTargetVelocity() {
+        return NectarShooterTargetVelocity;
+    }
 
-        power = Math.max(-1.0, Math.min(1.0, power));
-        //BIGpower = Math.max(-1.0, Math.min(1.0, BIGpower));
+    public NectarShooterStates getCurrentNectarState() {
+        return currentNectarState;
+    }
+    public void Pollenperiodic(){
+
+        double velocity = pollenShooter.getVelocity();     // simplifying the variable for velocity
+        double power = PollenShooterPIDF.calculate(velocity);    // using the PIDF to calculate the proper "power"
+
+        power = Math.max(-1.0, Math.min(1, power));           // Clamping the power so it won't exceed the bounds of 0 or 1
 
         switch (currentState) {
             case IDLE:
-                smallshooter.setPower(0);
-                //bigshooter.setPower(0);
+                pollenShooter.setPower(power);
                 break;
 
-            case SHORTSHOT:
-                smallshooter.setPower(-power);
-                //bigshooter.setPower(-BIGpower);
+            /*case SHORTSHOT:
+                pollenShooter.setPower(power);
                 break;
 
-            case LONGSHOT:
-                smallshooter.setPower(-power);
-                //bigshooter.setPower(-BIGpower);
+             */
+
+            case WALLSHOT:
+                pollenShooter.setPower(power);
+                break;
+
+            case WALLSHOTREVERSE:
+                pollenShooter.setPower(power);
                 break;
         }
+
     }
+    public void Nectarperiodic(){
+
+        double velocity = NectarShooter.getVelocity();     // simplifying the variable for velocity
+        double power = NectarshooterPIDF.calculate(velocity);    // using the PIDF to calculate the proper "power"
+
+        power = Math.max(-1.0, Math.min(1, power));           // Clamping the power so it won't exceed the bounds of 0 or 1
+
+        switch (currentNectarState) {
+            case Idle:
+                NectarShooter.setPower(power);
+                break;
+
+            /*case SHORTSHOT:
+                NectarShooter.setPower(power);
+                break;
+
+             */
+
+            case WallShot:
+                NectarShooter.setPower(power);
+                break;
+
+            case WallShotReverse:
+                NectarShooter.setPower(power);
+                break;
+        }
+
+    }
+}

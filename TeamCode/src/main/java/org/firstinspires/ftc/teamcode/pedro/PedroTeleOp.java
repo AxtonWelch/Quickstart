@@ -38,36 +38,64 @@ public class PedroTeleOp extends OpMode {
 
         );
 
-        if (gamepad1.y) {
-            ShooterPID.setState(ShooterTesting.ShooterState.SHORTSHOT);
+        /*if (gamepad1.y) {
+            ShooterPID.setState(ShooterTesting.pollenShooterStates.SHORTSHOT);
             ShooterPID.periodic();
         } else {
-            ShooterPID.setState(ShooterTesting.ShooterState.IDLE);
+            ShooterPID.setState(ShooterTesting.pollenShooterStates.IDLE);
             ShooterPID.periodic();
         }
 
         if (gamepad1.b) {
-            ShooterPID.setBIGState(ShooterTesting.ShooterState.LONGSHOT);
-            ShooterPID.BIGperiodic();
+            ShooterPID.setNectarState(ShooterTesting.NectarShooterStates.ShortShot);
+            ShooterPID.Nectarperiodic();
         } else {
-            ShooterPID.setBIGState(ShooterTesting.ShooterState.IDLE);
-            ShooterPID.BIGperiodic();
+            ShooterPID.setNectarState(ShooterTesting.NectarShooterStates.Idle);
+            ShooterPID.Nectarperiodic();
         }
 
-        if (gamepad1.x) {
-            ShooterPID.setState(ShooterTesting.ShooterState.REVERSESHORTSHOT);
+         */
+
+       /* if (gamepad1.y) {
+            ShooterPID.setState(ShooterTesting.pollenShooterStates.SHORTSHOT);
             ShooterPID.periodic();
         } else {
-            ShooterPID.setState(ShooterTesting.ShooterState.IDLE);
+            ShooterPID.setState(ShooterTesting.pollenShooterStates.IDLE);
             ShooterPID.periodic();
         }
 
-        if (gamepad1.a) {
-            ShooterPID.setReverseBIGState(ShooterTesting.ShooterState.LONGSHOT);
-            ShooterPID.BIGperiodic();
+        */
+
+        /*if (gamepad1.b) {
+            ShooterPID.setNectarState(ShooterTesting.NectarShooterStates.ShortShot);
+            ShooterPID.Nectarperiodic();
         } else {
-            ShooterPID.setReverseBIGState(ShooterTesting.ShooterState.IDLE);
-            ShooterPID.BIGperiodic();
+            ShooterPID.setNectarState(ShooterTesting.NectarShooterStates.Idle);
+            ShooterPID.Nectarperiodic();
+        }
+
+         */
+
+        if (gamepad1.y) {
+            ShooterPID.setState(ShooterTesting.pollenShooterStates.WALLSHOTREVERSE);
+            ShooterPID.Pollenperiodic();
+        } else if (gamepad1.x) {
+            ShooterPID.setState(ShooterTesting.pollenShooterStates.WALLSHOT);
+            ShooterPID.Pollenperiodic();
+        } else {
+            ShooterPID.setState(ShooterTesting.pollenShooterStates.IDLE);
+            ShooterPID.Pollenperiodic();
+        }
+
+        if (gamepad1.b) {
+            ShooterPID.setNectarState(ShooterTesting.NectarShooterStates.WallShotReverse);
+            ShooterPID.Nectarperiodic();
+        } else if (gamepad1.a) {
+            ShooterPID.setNectarState(ShooterTesting.NectarShooterStates.WallShot);
+            ShooterPID.Nectarperiodic();
+        } else {
+            ShooterPID.setNectarState(ShooterTesting.NectarShooterStates.Idle);
+            ShooterPID.Nectarperiodic();
         }
 
         if (gamepad1.left_bumper) {
@@ -87,11 +115,12 @@ public class PedroTeleOp extends OpMode {
         telemetry.addData("Robot X", robotPose.x());
         telemetry.addData("Robot Y", robotPose.y());
         telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
-        telemetry.addData("Small Shooter state", ShooterPID.getCurrentState());
-        //telemetry.addData("Small Shooter state", ShooterPID.getShooterVelocity());
-        //telemetry.addData("Small Shooter state", ShooterTesting.BigShooterState.());
-        //telemetry.addData("Target Velocity", ShooterPID.TargetVelocity());
-        telemetry.addData("ShooterRPM",   ShooterPID.getShooterVelocity());
+        telemetry.addData("Pollen Shooter state", ShooterPID.getCurrentState());
+        telemetry.addData("Nectar Shooter State", ShooterPID.getCurrentNectarState());
+        telemetry.addData("NectarShooterRPM", ShooterPID.getNectarVelocity());
+        telemetry.addData("PollenShooterRPM", ShooterPID.getPollenVelocity());
+        telemetry.addData("NectarShooterTargetRPM", ShooterPID.getNectarTargetVelocity());
+        telemetry.addData("PollenShooterRPM", ShooterPID.getPollenTargetVelocity());
         telemetry.update();
         // Math.toDegrees() is a built-in java method
     }
