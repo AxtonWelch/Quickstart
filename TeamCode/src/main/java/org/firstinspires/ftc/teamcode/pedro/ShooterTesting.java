@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.pedro;
+/*package org.firstinspires.ftc.teamcode.pedro;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -13,7 +13,7 @@ public class ShooterTesting extends SubsystemBase{
     private final DcMotorEx pollenShooter;// This is the motor that is being declared, in this instance it is being called a DCMotorEx
     private final DcMotorEx NectarShooter;
     private final PIDFController PollenShooterPIDF = new PIDFController(0.0085,0,0,0);  // this is the PID specifically for the Pollen shooter. Those values are not real and need to be dubbed in for real values.
-    private final PIDFController NectarshooterPIDF = new PIDFController(0.0085,0,0,0);  // this is the PID specifically for the Pollen shooter. Those values are not real and need to be dubbed in for real values.
+    private final PIDFController NectarshooterPIDF = new PIDFController(0.095,0,0,0);  // this is the PID specifically for the Pollen shooter. Those values are not real and need to be dubbed in for real values.
 
 
     public enum pollenShooterStates{     // all of the Enums are used as states for the motor to in.
@@ -66,7 +66,7 @@ public class ShooterTesting extends SubsystemBase{
                 pollenShooterTargetVelocity = 1;
                 break;
 
-             */
+
 
             case WALLSHOT:
                 pollenShooterTargetVelocity = 1720;
@@ -76,7 +76,7 @@ public class ShooterTesting extends SubsystemBase{
                 pollenShooterTargetVelocity = -1;
                 break;
 
-             */
+
 
             case WALLSHOTREVERSE:
                 pollenShooterTargetVelocity = -1720;
@@ -103,7 +103,7 @@ public class ShooterTesting extends SubsystemBase{
                 pollenShooterTargetVelocity = 1;
                 break;
 
-             */
+
 
             case WallShot:
                 NectarShooterTargetVelocity = 1500;
@@ -113,7 +113,7 @@ public class ShooterTesting extends SubsystemBase{
                 pollenShooterTargetVelocity = -1;
                 break;
 
-             */
+
 
             case WallShotReverse:
                 NectarShooterTargetVelocity = -1500;
@@ -165,7 +165,7 @@ public class ShooterTesting extends SubsystemBase{
                 pollenShooter.setPower(power);
                 break;
 
-             */
+
 
             case WALLSHOT:
                 pollenShooter.setPower(power);
@@ -177,7 +177,7 @@ public class ShooterTesting extends SubsystemBase{
         }
 
     }
-    public void Nectarperiodic(){
+    public double Nectarperiodic(){
 
         double velocity = NectarShooter.getVelocity();     // simplifying the variable for velocity
         double power = NectarshooterPIDF.calculate(velocity);    // using the PIDF to calculate the proper "power"
@@ -193,7 +193,7 @@ public class ShooterTesting extends SubsystemBase{
                 NectarShooter.setPower(power);
                 break;
 
-             */
+
 
             case WallShot:
                 NectarShooter.setPower(power);
@@ -204,5 +204,7 @@ public class ShooterTesting extends SubsystemBase{
                 break;
         }
 
+        return velocity;
     }
 }
+*/

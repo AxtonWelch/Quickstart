@@ -7,6 +7,9 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
 
+import org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.NectarShooter;
+import org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.PollenShooter;
+
 @TeleOp(name = "Pedro TeleOp")
 public class PedroTeleOp extends OpMode {
 
@@ -14,9 +17,8 @@ public class PedroTeleOp extends OpMode {
 
     private IntakeSubsystem intake;
 
-    //private ShooterSubsystem Shooter;
-
-    private ShooterTesting ShooterPID;
+    private NectarShooter NectarShooter;
+    private PollenShooter PollenShooter;
 
 
     @Override
@@ -25,7 +27,9 @@ public class PedroTeleOp extends OpMode {
         intake = new IntakeSubsystem(hardwareMap);
         //Shooter = new ShooterSubsystem(hardwareMap);
 
-        ShooterPID = new ShooterTesting(hardwareMap);
+        NectarShooter = new NectarShooter(hardwareMap);
+        PollenShooter = new PollenShooter(hardwareMap);
+        //ShooterPID.Nectarperiodic();
     }
 
     @Override
@@ -36,66 +40,28 @@ public class PedroTeleOp extends OpMode {
                 gamepad1.right_stick_x,
                 follower.pose().heading()
 
+
         );
 
-        /*if (gamepad1.y) {
-            ShooterPID.setState(ShooterTesting.pollenShooterStates.SHORTSHOT);
-            ShooterPID.periodic();
-        } else {
-            ShooterPID.setState(ShooterTesting.pollenShooterStates.IDLE);
-            ShooterPID.periodic();
-        }
+        NectarShooter.Nectarperiodic();
 
-        if (gamepad1.b) {
-            ShooterPID.setNectarState(ShooterTesting.NectarShooterStates.ShortShot);
-            ShooterPID.Nectarperiodic();
-        } else {
-            ShooterPID.setNectarState(ShooterTesting.NectarShooterStates.Idle);
-            ShooterPID.Nectarperiodic();
-        }
+        PollenShooter.Pollenperiodic();
 
-         */
-
-       /* if (gamepad1.y) {
-            ShooterPID.setState(ShooterTesting.pollenShooterStates.SHORTSHOT);
-            ShooterPID.periodic();
-        } else {
-            ShooterPID.setState(ShooterTesting.pollenShooterStates.IDLE);
-            ShooterPID.periodic();
-        }
-
-        */
-
-        /*if (gamepad1.b) {
-            ShooterPID.setNectarState(ShooterTesting.NectarShooterStates.ShortShot);
-            ShooterPID.Nectarperiodic();
-        } else {
-            ShooterPID.setNectarState(ShooterTesting.NectarShooterStates.Idle);
-            ShooterPID.Nectarperiodic();
-        }
-
-         */
 
         if (gamepad1.y) {
-            ShooterPID.setState(ShooterTesting.pollenShooterStates.WALLSHOTREVERSE);
-            ShooterPID.Pollenperiodic();
+            PollenShooter.setState(org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.PollenShooter.pollenShooterStates.WALLSHOTREVERSE);
         } else if (gamepad1.x) {
-            ShooterPID.setState(ShooterTesting.pollenShooterStates.WALLSHOT);
-            ShooterPID.Pollenperiodic();
+            PollenShooter.setState(org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.PollenShooter.pollenShooterStates.WALLSHOT);
         } else {
-            ShooterPID.setState(ShooterTesting.pollenShooterStates.IDLE);
-            ShooterPID.Pollenperiodic();
+            PollenShooter.setState(org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.PollenShooter.pollenShooterStates.IDLE);
         }
 
         if (gamepad1.b) {
-            ShooterPID.setNectarState(ShooterTesting.NectarShooterStates.WallShotReverse);
-            ShooterPID.Nectarperiodic();
+            NectarShooter.setNectarState(org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.NectarShooter.NectarShooterStates.WallShotReverse);
         } else if (gamepad1.a) {
-            ShooterPID.setNectarState(ShooterTesting.NectarShooterStates.WallShot);
-            ShooterPID.Nectarperiodic();
+            NectarShooter.setNectarState(org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.NectarShooter.NectarShooterStates.WallShot);
         } else {
-            ShooterPID.setNectarState(ShooterTesting.NectarShooterStates.Idle);
-            ShooterPID.Nectarperiodic();
+            NectarShooter.setNectarState(org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.NectarShooter.NectarShooterStates.Idle);
         }
 
         if (gamepad1.left_bumper) {
@@ -115,12 +81,12 @@ public class PedroTeleOp extends OpMode {
         telemetry.addData("Robot X", robotPose.x());
         telemetry.addData("Robot Y", robotPose.y());
         telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
-        telemetry.addData("Pollen Shooter state", ShooterPID.getCurrentState());
-        telemetry.addData("Nectar Shooter State", ShooterPID.getCurrentNectarState());
-        telemetry.addData("NectarShooterRPM", ShooterPID.getNectarVelocity());
-        telemetry.addData("PollenShooterRPM", ShooterPID.getPollenVelocity());
-        telemetry.addData("NectarShooterTargetRPM", ShooterPID.getNectarTargetVelocity());
-        telemetry.addData("PollenShooterRPM", ShooterPID.getPollenTargetVelocity());
+        telemetry.addData("Pollen Shooter state", PollenShooter.getCurrentState());
+        telemetry.addData("Nectar Shooter State", NectarShooter.getCurrentNectarState());
+        telemetry.addData("NectarShooterRPM", NectarShooter.getNectarVelocity());
+        telemetry.addData("PollenShooterRPM", PollenShooter.getPollenVelocity());
+        telemetry.addData("NectarShooterTargetRPM", NectarShooter.getNectarTargetVelocity());
+        telemetry.addData("PollenShooterRPM", PollenShooter.getPollenTargetVelocity());
         telemetry.update();
         // Math.toDegrees() is a built-in java method
     }
