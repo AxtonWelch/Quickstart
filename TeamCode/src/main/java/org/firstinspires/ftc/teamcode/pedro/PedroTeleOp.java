@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.NectarShooter;
 import org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.PollenShooter;
@@ -19,6 +20,7 @@ public class PedroTeleOp extends OpMode {
 
     private NectarShooter NectarShooter;
     private PollenShooter PollenShooter;
+    private Servo DropDown;
 
 
     @Override
@@ -29,6 +31,7 @@ public class PedroTeleOp extends OpMode {
 
         NectarShooter = new NectarShooter(hardwareMap);
         PollenShooter = new PollenShooter(hardwareMap);
+        DropDown = hardwareMap.get(Servo.class, "DropDown");
         //ShooterPID.Nectarperiodic();
     }
 
@@ -43,31 +46,39 @@ public class PedroTeleOp extends OpMode {
 
         );
 
+        if (gamepad1.y) {
+            DropDown.setPosition(1);
+        } else if (gamepad1.a) {
+            DropDown.setPosition(0);
+        }
+
         NectarShooter.Nectarperiodic();
 
         PollenShooter.Pollenperiodic();
 
 
-        if (gamepad1.y) {
+        if (gamepad2.left_bumper) {
             PollenShooter.setState(org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.PollenShooter.pollenShooterStates.WALLSHOTREVERSE);
-        } else if (gamepad1.x) {
+        } else if (gamepad2.left_trigger > 0.5) {
             PollenShooter.setState(org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.PollenShooter.pollenShooterStates.WALLSHOT);
         } else {
             PollenShooter.setState(org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.PollenShooter.pollenShooterStates.IDLE);
         }
 
-        if (gamepad1.b) {
+        if (gamepad2.right_bumper) {
             NectarShooter.setNectarState(org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.NectarShooter.NectarShooterStates.WallShotReverse);
-        } else if (gamepad1.a) {
+        } else if (gamepad2.right_trigger > 0.5) {
             NectarShooter.setNectarState(org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.NectarShooter.NectarShooterStates.WallShot);
         } else {
             NectarShooter.setNectarState(org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.NectarShooter.NectarShooterStates.Idle);
         }
 
-        if (gamepad1.left_bumper) {
+        if (gamepad2.x) {
             intake.In();
-        } else if (gamepad1.right_bumper){
+        } else if (gamepad2.b){
             intake.Shoot();
+        } else if (gamepad2.y){
+            intake.Out();
         } else {
             intake.stop();
         }

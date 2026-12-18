@@ -63,7 +63,7 @@ public class PollenShooter {
              */
 
             case WALLSHOTREVERSE:
-                pollenShooterTargetVelocity = -1720;
+                pollenShooterTargetVelocity = -1700;
                 break;
 
         }
@@ -92,7 +92,7 @@ public class PollenShooter {
 
         switch (currentState) {
             case IDLE:
-                pollenShooter.setPower(power);
+                pollenShooter.setPower(0);
                 break;
 
             /*case SHORTSHOT:

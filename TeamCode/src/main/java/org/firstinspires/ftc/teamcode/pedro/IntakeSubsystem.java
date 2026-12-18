@@ -27,6 +27,13 @@ public class IntakeSubsystem {
         BigServo.setPower(-1);
     }
 
+    public void Out() {
+        intake.setPower(1);
+        shooterintake.setPower(0.85);
+        SmallServo.setPower(1);
+        BigServo.setPower(1);
+    }
+
     public void Shoot() {
         intake.setPower(-1);
         shooterintake.setPower(-0.85);

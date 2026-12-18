@@ -12,7 +12,7 @@ public class NectarShooter {
     private final DcMotorEx NectarShooter;
 
 
-    private final PIDFController NectarshooterPIDF = new PIDFController(0.095,0,0,0);  // this is the PID specifically for the Pollen shooter. Those values are not real and need to be dubbed in for real values.
+    private final PIDFController NectarshooterPIDF = new PIDFController(0.115,0,0.06,0);  // this is the PID specifically for the Pollen shooter. Those values are not real and need to be dubbed in for real values.
 
 
     public enum NectarShooterStates{
@@ -35,7 +35,7 @@ public class NectarShooter {
 
         NectarShooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        NectarshooterPIDF.setTolerance(50);
+        NectarshooterPIDF.setTolerance(100);
     }
 
     public void setNectarState(NectarShooter.NectarShooterStates newNectarState){          // this function is used to declare the different specified shot velocities needed
@@ -57,7 +57,7 @@ public class NectarShooter {
              */
 
             case WallShot:
-                NectarShooterTargetVelocity = 1500;
+                NectarShooterTargetVelocity = 2900;
                 break;
 
             /*case ShortShotReverse:
@@ -67,7 +67,7 @@ public class NectarShooter {
              */
 
             case WallShotReverse:
-                NectarShooterTargetVelocity = -1500;
+                NectarShooterTargetVelocity = -2825;
                 break;
 
         }
@@ -96,7 +96,7 @@ public class NectarShooter {
 
         switch (currentNectarState) {
             case Idle:
-                NectarShooter.setPower(power);
+                NectarShooter.setPower(0);
                 break;
 
             /*case SHORTSHOT:
