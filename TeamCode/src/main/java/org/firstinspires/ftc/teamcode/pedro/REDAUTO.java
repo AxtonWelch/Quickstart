@@ -1,74 +1,69 @@
 package org.firstinspires.ftc.teamcode.pedro;
 
-import static com.pedropathing.api.Paths.*;
-import com.pedropathing.api.Paths;
-
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
-import static com.pedropathing.ivy.commands.Commands.*;
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
+import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
+
 @Autonomous
-public class REDAUTO extends LinearOpMode {
-
+public class REDAUTO extends OpMode {
     private Follower follower;
-
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(56, 8, 90);
-    private final Pose path1 = poseFactory.of(9.8092, 8.0253, 180);
-    private final Pose point2 = poseFactory.of(8.2731, 109.3187, 180);
-    private final Pose point2Control1 = poseFactory.of(58.5517, 70.9126, 0);
+    // Poses
+    private final Pose startPose = poseFactory.of(56, 25, 180);
+    private final Pose scorePose = poseFactory.of(57, 25, 180);
 
-    // Autonomous routine
-    public Command autoRoutine() {
+
+    // Path methods
+    private Path startToScore() {
+        return line(startPose, scorePose).linear(startPose, scorePose);
+    }
+
+    private Command autoRoutine() {
         return sequential(
-                follow(follower, path1()),
-                follow(follower, path2())
+                follow(follower, startToScore())
+                // Add mechanism commands here.
+                //follow(follower, park())
         );
     }
 
     @Override
-    public void runOpMode() {
+    public void init() {
         Scheduler.reset();
+
         follower = Constants.create(hardwareMap);
-        follower.setPose(start);
+        follower.setPose(startPose);
         follower.update();
+    }
 
-        waitForStart();
+    @Override
+    public void start() {
         schedule(autoRoutine());
-
-        while (opModeIsActive()) {
-            follower.update();
-            Scheduler.execute();
-
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
-
-            if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
-                telemetry.addData("Path number", follower.pathIndex());
-            }
-
-            telemetry.update();
-        }
     }
 
-    public Path path1() {
-        return Paths.line(start, path1).constant(path1);
-    }
+    @Override
+    public void loop() {
+        follower.update();
+        Scheduler.execute();
+        // add your other methods needed in the loop here
 
-    public Path path2() {
-        return Paths.curve(path1, point2Control1, point2).constant(point2);
+        telemetry.addData("X", follower.pose().x());
+        telemetry.addData("Y", follower.pose().y());
+        telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
+        telemetry.addData("Follower Mode", follower.mode());
+        telemetry.update();
     }
 }

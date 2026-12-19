@@ -1,11 +1,9 @@
 package org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems;
 
-import com.qualcomm.robotcore.hardware.DcMotor;
+import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.controller.PIDFController;
-
-import org.firstinspires.ftc.teamcode.pedro.ShooterSubsystems.PollenShooter;
 
 public class PollenShooter {
 
@@ -34,7 +32,7 @@ public class PollenShooter {
     }
 
 
-    public void setState(PollenShooter.pollenShooterStates newState){          // this function is used to declare the different specified shot velocities needed
+    public Command setState(pollenShooterStates newState){          // this function is used to declare the different specified shot velocities needed
         if (newState != currentState){
             PollenShooterPIDF.reset();
         }
@@ -69,6 +67,7 @@ public class PollenShooter {
         }
 
         PollenShooterPIDF.setSetPoint(pollenShooterTargetVelocity);
+        return null;
     }
 
     public PollenShooter.pollenShooterStates getCurrentState() {      // function that returns the current state

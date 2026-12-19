@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.pedro;
 
+import static com.pedropathing.ivy.commands.Commands.instant;
+
+import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.CRServo;
 
@@ -20,32 +22,40 @@ public class IntakeSubsystem {
         BigServo = hardwareMap.get(CRServo.class, "BigServo");
     }
 
-    public void In() {
-        intake.setPower(-1);
-        shooterintake.setPower(-0.85);
-        SmallServo.setPower(-1);
-        BigServo.setPower(-1);
+    public Command In() {
+        return instant(() -> {
+            intake.setPower(-1);
+            shooterintake.setPower(-0.85);
+            SmallServo.setPower(-1);
+            BigServo.setPower(-1);
+        });
     }
 
-    public void Out() {
-        intake.setPower(1);
-        shooterintake.setPower(0.85);
-        SmallServo.setPower(1);
-        BigServo.setPower(1);
+    public Command Out() {
+        return instant(() -> {
+            intake.setPower(1);
+            shooterintake.setPower(0.85);
+            SmallServo.setPower(1);
+            BigServo.setPower(1);
+        });
     }
 
-    public void Shoot() {
-        intake.setPower(-1);
-        shooterintake.setPower(-0.85);
-        SmallServo.setPower(1);
-        BigServo.setPower(1);
+    public Command Shoot() {
+        return instant(() -> {
+            intake.setPower(-1);
+            shooterintake.setPower(-0.85);
+            SmallServo.setPower(1);
+            BigServo.setPower(1);
+        });
     }
 
-    public void stop() {
-        intake.setPower(0);
-        shooterintake.setPower(0);
-        SmallServo.setPower(0);
-        BigServo.setPower(0);
+    public Command stop() {
+        return instant(() -> {
+            intake.setPower(0);
+            shooterintake.setPower(0);
+            SmallServo.setPower(0);
+            BigServo.setPower(0);
+        });
     }
 
 
