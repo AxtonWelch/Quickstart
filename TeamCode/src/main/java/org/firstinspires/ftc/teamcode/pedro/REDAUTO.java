@@ -24,16 +24,16 @@ public class REDAUTO extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(56, 8, 90);
-    private final Pose path1 = poseFactory.of(9.8092, 8.0253, 180);
-    private final Pose point2 = poseFactory.of(8.2731, 109.3187, 180);
-    private final Pose point2Control1 = poseFactory.of(58.5517, 70.9126, 0);
+    private final Pose start = poseFactory.of(56, 8, 180);
+    private final Pose path1 = poseFactory.of(35, 8, 180);
+    //private final Pose point2 = poseFactory.of(8.2731, 109.3187, 180);
+    //private final Pose point2Control1 = poseFactory.of(58.5517, 70.9126, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                follow(follower, path1()),
-                follow(follower, path2())
+                follow(follower, path1())
+                //follow(follower, path2())
         );
     }
 
@@ -68,7 +68,9 @@ public class REDAUTO extends LinearOpMode {
         return Paths.line(start, path1).constant(path1);
     }
 
-    public Path path2() {
+    /*public Path path2() {
         return Paths.curve(path1, point2Control1, point2).constant(point2);
     }
+
+     */
 }
